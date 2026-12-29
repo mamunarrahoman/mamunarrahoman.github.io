@@ -4,49 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | MMRR</title>
+    <title>Heterogeneous CPU–GPU SoC | MMRR</title>
     <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../../css/style.css">
     <link rel="stylesheet" href="../../../css/project.css">
-    <style>
-        /* Minimal layout adjustments for resume timeline data alignment without altering global section distances */
-        .resume-item {
-            margin-bottom: 8px;
-            padding-left: 2px;
-        }
-
-        .date-badge {
-            font-size: 0.88rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 2px;
-            letter-spacing: -0.1px;
-        }
-
-        .job-title {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: -0.3px;
-            line-height: 1.3;
-        }
-
-        .company-name {
-            font-size: 0.96rem;
-            color: var(--text-color);
-            font-weight: 500;
-            margin-top: 1px;
-        }
-
-        .details-text {
-            font-size: 0.92rem;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-    </style>
 </head>
 
-<body>
+<body class="project-page">
 
     <nav class="navbar">
         <div class="nav-container">
@@ -58,13 +23,12 @@
             </div>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="../../../index.html">Home</a></li>
-                <li><a href="../../about.html">About me</a></li>
-                <li><a href="../../projects.html" class="active">Project Page</a></li>
-                <li><a href="../../self_learning.html">Self-Learning</a></li>
-                <li><a href="../../research.html">Research</a></li>
-                <li><a href="../../cv_sop.html">CV/Resume</a></li>
+                <li><a href="../../../index.html#about">About</a></li>
+                <li><a href="../../../index.html#projects">Projects</a></li>
+                <li><a href="../../../index.html#skills">Skills</a></li>
+                <li><a href="../../../index.html#learning">Learning</a></li>
+                <li><a href="../../../index.html#research">Research</a></li>
                 <li><a href="../../../index.html#contact">Contact</a></li>
-
                 <div class="drawer-close-container">
                     <div class="drawer-close-circle" id="drawer-close">
                         <i class='bx bx-x'></i>
@@ -76,87 +40,45 @@
 
     <div class="container">
 
-        <section id="contact" style="line-height: 1.25;">
-            <h2 style="font-weight: 500;"><strong>PROJECT TITLE: </strong>
-                <span style="font-weight: 350;">
-                    PPA-Driven Design and Optimization of a Heterogeneous CPU–GPU SoC with Unified Shared Memory for
-                    High-Performance Computing.
-                </span>
-            </h2>
-            <h1
-                style="text-align: justify; font-weight: 500; font-size: 2rem; margin-bottom: 0px; color: rgb(14, 99, 97);">
-                Project in Progress — Full details and results will be showcased here upon
-                completion. Stay connected!</h1>
+        <header class="top">
+            <p class="kicker">Project in Progress</p>
+            <h1>PPA-Driven Design and Optimization of a Heterogeneous CPU–GPU SoC with Unified Shared Memory for High-Performance Computing.</h1>
+            <ul>
+                <li>Ongoing</li>
+                <li>Yosys</li>
+                <li>OpenROAD</li>
+                <li>OpenSTA</li>
+            </ul>
+            <p class="disclaimer" style="color: red;">The learning outcomes listed here reflect the progress made during my available free time and may not include all completed learning activities or acquired skills.</p>
+        </header>
+
+        <section class="note">
+            <p>GitHub Repository: <a href="https://github.com/mamunarrahoman/opensource_flow" class="btn btn-light" target="_blank" rel="noopener"><i class='bx bxl-github'></i> View Repository</a></p>
         </section>
 
-        <section id="contact" style="line-height: 1.25;">
-            <p style="color: tomato;"> <strong>Project duration: </strong>
-                Ongoing
-            </p>
-            <p> <strong>Project Plan:</strong>
-                All gathered information serves as the foundational design objective, and I am fully dedicated to
-                executing this project to the best of my ability. Regardless of the duration required for completion,
-                fulfilling this project is a personal commitment. While working independently presents significant
-                challenges, I have chosen this path voluntarily; consequently, I am committed to mastering every
-                procedural step thoroughly before proceeding with implementation.
-            </p>
-            <p><strong>Tool used: </strong>Yosys, OpenROAD, OpenSTA</p>
+        <section class="note">
+            <h2>Project Plan</h2>
+            <p>All gathered information serves as the foundational design objective, and I am fully dedicated to executing this project to the best of my ability. Regardless of the duration required for completion, fulfilling this project is a personal commitment. While working independently presents significant challenges, I have chosen this path voluntarily; consequently, I am committed to mastering every procedural step thoroughly before proceeding with implementation.</p>
         </section>
 
-        <section id="contact" style="line-height: 1.25;">
-            <p>
-                <strong>GitHub Repository:</strong>
-                <a href="https://github.com/mamunarrahoman/opensource_flow" class="btn btn-light" target="_blank"
-                    rel="noopener">
-                    <i class='bx bxl-github'></i> View Repository
-                </a>
-            </p>
+        <section class="note">
+            <h2>Abstract Idea</h2>
+            <p>This project proposes a high-performance heterogeneous computing architecture that integrates a multi-core CPU and a parallel GPU within a unified System-on-Chip (SoC) environment using shared memory. The primary objective is to enable efficient execution of diverse workloads, including operating-system and user-interface tasks, general-purpose computation, graphics rendering, parallel processing, and artificial intelligence workloads. Unlike conventional systems that rely on separate CPU and GPU memory spaces and require frequent data transfers, the proposed architecture provides a unified shared-memory system that allows both processing units to access common data with reduced memory-copy overhead.</p>
+            <p>The architecture consists of a CPU complex, a massively parallel GPU, a coherent high-bandwidth interconnect, cache hierarchies, a shared memory controller, and unified system memory. Cache coherence and efficient memory arbitration are incorporated to maintain data consistency while enabling low-latency communication between the CPU and GPU. The GPU is designed to accelerate highly parallel workloads such as graphics rendering, matrix operations, image processing, and AI computation, while the CPU handles sequential, control-intensive, operating-system, and general-purpose tasks.</p>
+            <p>The proposed architecture aims to improve CPU–GPU collaboration by reducing data movement, increasing effective memory utilization, and providing high memory bandwidth for parallel workloads. The design can serve as a foundation for an APU-like heterogeneous processor and can be further extended with dedicated AI accelerators, advanced cache architectures, and high-bandwidth memory technologies. The architecture will ultimately be explored and evaluated in terms of latency, memory bandwidth, throughput, resource utilization, and workload performance.</p>
         </section>
 
+        <figure class="shot">
+            <div class="banner-image-container">
+                <img src="../../../assest/cpu_gpu_memory/architecture.svg" alt="Block diagram of the proposed CPU–GPU SoC architecture">
+            </div>
+            <figcaption><strong>Figure 1.1:</strong> Graphical representation of the proposed architecture.</figcaption>
+        </figure>
 
-        <section id="contact" style="line-height: 1.25;">
-            <h3 style="text-align: center; margin-bottom: 10px; font-weight: 600;"> PROJECT PLAN</h3>
-            <p style="margin-bottom: 20px;"><strong>Abstract Idea: </strong>
-
-                This project proposes a high-performance heterogeneous computing architecture that integrates a
-                multi-core CPU and a parallel GPU within a unified System-on-Chip (SoC) environment using shared memory.
-                The primary objective is to enable efficient execution of diverse workloads, including operating-system
-                and user-interface tasks, general-purpose computation, graphics rendering, parallel processing, and
-                artificial intelligence workloads. Unlike conventional systems that rely on separate CPU and GPU memory
-                spaces and require frequent data transfers, the proposed architecture provides a unified shared-memory
-                system that allows both processing units to access common data with reduced memory-copy overhead.
-                </br>
-                </br>
-                The architecture consists of a CPU complex, a massively parallel GPU, a coherent high-bandwidth
-                interconnect, cache hierarchies, a shared memory controller, and unified system memory. Cache coherence
-                and efficient memory arbitration are incorporated to maintain data consistency while enabling
-                low-latency communication between the CPU and GPU. The GPU is designed to accelerate highly parallel
-                workloads such as graphics rendering, matrix operations, image processing, and AI computation, while the
-                CPU handles sequential, control-intensive, operating-system, and general-purpose tasks.
-                </br>
-                </br>
-                The proposed architecture aims to improve CPU–GPU collaboration by reducing data movement, increasing
-                effective memory utilization, and providing high memory bandwidth for parallel workloads. The design can
-                serve as a foundation for an APU-like heterogeneous processor and can be further extended with dedicated
-                AI accelerators, advanced cache architectures, and high-bandwidth memory technologies. The architecture
-                will ultimately be explored and evaluated in terms of latency, memory bandwidth, throughput, resource
-                utilization, and workload performance.
-            </p>
-            <section id="portfolio-banner-section">
-                <div class="banner-image-container">
-                    <img src="../../../assest/cpu_gpu_memory/architecture.svg" alt="VLSI Design Banner">
-                </div>
-            </section>
-            <p style="text-align: center; margin-bottom: 20px; margin-top: -10px;">
-                <strong>Figure 1.1:</strong>
-                Graphical representation of the proposed architecture.
-            </p>
-
-            <h3 style="text-align: center; margin-bottom: 20px; font-weight: 600;">MODULE WISE BREAKDOWN</h3>
-            <p style="margin-bottom: 20px; text-align: justify;">
-                <strong>Architecture Specification:</strong>
-
-            </p>
+        <section class="note">
+            <h2>Module Wise Breakdown</h2>
+            <p><strong>Architecture Specification:</strong></p>
+        </section>
 
     </div>
 

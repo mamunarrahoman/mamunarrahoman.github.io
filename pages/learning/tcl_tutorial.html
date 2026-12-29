@@ -4,115 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Self-Learning | MMRR</title>
+    <title>TCL Tutorial | MMRR</title>
 
     <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/project.css">
-
-    <style>
-        .about {
-            --ink: var(--primary-color);
-            --line: var(--border-color);
-            --surface: var(--card-bg);
-            --accent: var(--accent-color);
-            padding-top: 24px;
-            padding-bottom: 56px;
-        }
-
-        .resume-item {
-            margin-bottom: 8px;
-            padding-left: 2px;
-        }
-
-        .date-badge {
-            font-size: 0.88rem;
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-bottom: 2px;
-            letter-spacing: -0.1px;
-        }
-
-        .job-title {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            letter-spacing: -0.3px;
-            line-height: 1.3;
-        }
-
-        .company-name {
-            font-size: 0.96rem;
-            color: var(--text-color);
-            font-weight: 500;
-            margin-top: 1px;
-        }
-
-        .details-text {
-            font-size: 0.92rem;
-            color: var(--text-light);
-            margin-top: 2px;
-        }
-    </style>
 </head>
 
-<body>
+<body class="project-page">
 
     <nav class="navbar">
         <div class="nav-container">
-
             <div class="nav-logo">
                 <a href="../../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
             </div>
-
             <div class="nav-toggle" id="nav-toggle">
                 <i class='bx bx-menu'></i>
             </div>
-
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="../../index.html">Home</a></li>
-                <li><a href="../about.html">About me</a></li>
-                <li><a href="../projects.html">Project Page</a></li>
-                <li><a href="../self_learning.html" class="active">Self-Learning</a></li>
-                <li><a href="../research.html">Research</a></li>
-                <li><a href="../cv_sop.html">CV/Resume</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#learning">Learning</a></li>
+                <li><a href="../../index.html#research">Research</a></li>
                 <li><a href="../../index.html#contact">Contact</a></li>
-
                 <div class="drawer-close-container">
                     <div class="drawer-close-circle" id="drawer-close">
                         <i class='bx bx-x'></i>
                     </div>
                 </div>
             </ul>
-
         </div>
     </nav>
 
 
     <div class="container">
 
-        <!-- Course Title -->
-        <section id="contact" style="line-height: 1.25;">
-            <h2 style="font-weight: 500;">
-                <strong>COURSE TITLE: </strong>
-                <span style="font-weight: 350;">
-                    TCL Tutorial - Basics to Advanced.
-                </span>
-            </h2>
-        </section>
-
-
-        <!-- Platform -->
-        <section id="contact" style="line-height: 1.25;">
-            <p>
-                <strong>Platform: </strong>
-                YouTube | VLSI Academy
-            </p>
-        </section>
+        <header class="top">
+            <p class="kicker">Course</p>
+            <h1>TCL Tutorial: Basics to Advanced</h1>
+            <ul>
+                <li>YouTube | VLSI Academy</li>
+            </ul>
+        </header>
 
 
         <!-- About -->
-        <section id="contact" style="line-height: 1.25;">
+        <section class="note">
             <p>
                 <strong>About this course: </strong>
                 As an IC Physical Design Engineer, mastering TCL scripting and its application in PnR flows is
@@ -123,7 +63,7 @@
 
 
         <!-- Recaptured -->
-        <section id="contact" style="line-height: 1.25;">
+        <section class="note">
             <p>
                 <strong>Recaptured: </strong>
                 While working on open-source projects and tools, I realized that mastering TCL and Python scripting is
@@ -134,7 +74,7 @@
 
 
         <!-- GitHub Repository -->
-        <section id="contact" style="line-height: 1.25;">
+        <section class="note">
             <p>
                 <strong>GitHub Repository:</strong>
                 <a href="https://github.com/mamunarrahoman/tcl_tutorial" class="btn btn-light" target="_blank"
@@ -146,15 +86,15 @@
 
 
         <!-- main.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/main.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 main.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -163,15 +103,15 @@
 
 
         <!-- main.log -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/main.log">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 main.log
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -180,15 +120,15 @@
 
 
         <!-- 01_basics.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/01_basics.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 01_basics.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -197,15 +137,15 @@
 
 
         <!-- 02_data_structures.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/02_data_structures.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 02_data_structures.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -214,15 +154,15 @@
 
 
         <!-- 03_string_regex.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/03_string_regex.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 03_string_regex.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -231,15 +171,15 @@
 
 
         <!-- 04_file_io.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/04_file_io.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 04_file_io.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -248,15 +188,15 @@
 
 
         <!-- 05_error_handling.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/05_error_handling.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 05_error_handling.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -265,15 +205,15 @@
 
 
         <!-- 06_oop_tcloo.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/06_oop_tcloo.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 06_oop_tcloo.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -282,15 +222,15 @@
 
 
         <!-- 07_namespaces.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/07_namespaces.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 07_namespaces.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -299,15 +239,15 @@
 
 
         <!-- 08_networking.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/08_networking.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 08_networking.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -316,15 +256,15 @@
 
 
         <!-- 09_eda_scripting.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/09_eda_scripting.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 09_eda_scripting.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -333,15 +273,15 @@
 
 
         <!-- 10_gui_tk.tcl -->
-        <section id="code-viewer-section">
+        <section class="code-viewer">
             <div class="viewer-box"
                 data-src="https://raw.githubusercontent.com/mamunarrahoman/tcl_tutorial/refs/heads/main/10_gui_tk.tcl">
 
-                <h2 style="margin-top: -10px; color: #ffffff;">
+                <h2>
                     💻 10_gui_tk.tcl
                 </h2>
 
-                <div class="viewer-meta" style="margin-top: -12px;"></div>
+                <div class="viewer-meta"></div>
                 <div class="viewer-editor">Loading...</div>
                 <div class="viewer-status"></div>
 
@@ -350,16 +290,11 @@
 
 
         <!-- Portfolio Banner -->
-        <section id="portfolio-banner-section"
-            style="display: flex; justify-content: center; align-items: center; width: 100%;">
-
-            <div style="height: auto; width: auto; text-align: center;">
-
-                <img src="../learning/cal_gui.png" alt="VLSI Design Banner"
-                    style="max-width: 100%; height: auto; display: block; margin-top: -20px;">
-
-            </div>
-        </section>
+        <figure class="shot">
+<div class="banner-image-container">
+<img src="../learning/cal_gui.png" alt="cal gui figure">
+</div>
+</figure>
 
 
         <!-- PDF Viewer -->
@@ -394,7 +329,7 @@
 
             <div class="pdf-viewer-actions">
 
-                <a class="btn btn-light" href="../../assest/self_learning/tcl_tutorial/tcl_tutorial.pdf" target="_blank"
+                <a class="btn btn-dark" href="../../assest/self_learning/tcl_tutorial/tcl_tutorial.pdf" target="_blank"
                     rel="noopener">
 
                     <i class='bx bx-expand'></i> Open in new tab
@@ -402,7 +337,7 @@
                 </a>
 
 
-                <a class="btn btn-light" href="../../assest/self_learning/tcl_tutorial/tcl_tutorial.pdf" download>
+                <a class="btn btn-dark" href="../../assest/self_learning/tcl_tutorial/tcl_tutorial.pdf" download>
 
                     <i class='bx bx-download'></i> Download
 
@@ -536,6 +471,7 @@
 
 
                     const res = await fetch(fileURL);
+                    if (!res.ok) throw new Error(res.status);
                     const text = await res.text();
 
 
