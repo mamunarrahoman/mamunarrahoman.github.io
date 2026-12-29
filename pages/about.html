@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | MMRR</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* =========================================================
+           About page v2 — new layout.
+           Uses only your existing colors, background and font
+           (all values come from the variables in style.css).
+           Tokens live on .about so nothing depends on <body>.
+        ========================================================= */
+
+        /* ---------- Let's Connect: dark panel ---------- */
+        #contact {
+            margin-top: 25px;
+            background-color: var(--ink);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 26px;
+        }
+
+        #contact h2 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin: 0 0 10px;
+        }
+
+        #contact p {
+            color: rgba(255, 255, 255, 0.85);
+            text-align: left;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .connect-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+        }
+
+        .connect-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            color: #ffffff;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .connect-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .connect-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.12);
+            font-size: 1.35rem;
+        }
+
+        .connect-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .connect-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .connect-value {
+            font-size: 0.93rem;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .connect-go {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .connect-item:hover .connect-go {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .page-head {
+                padding: 22px;
+            }
+
+            .course-head {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .course-card,
+            .chip {
+                transition: none;
+            }
+        }
+
+        .about {
+            --ink: var(--primary-color);
+            --line: var(--border-color);
+            --surface: var(--card-bg);
+            --accent: var(--accent-color);
+            padding-top: 8px;
+            padding-bottom: 48px;
+        }
+
+        /* ---------- Header panel ---------- */
+        .page-head {
+            background-color: var(--ink);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .page-head h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+            margin-bottom: 14px;
+        }
+
+        .page-head p {
+            max-width: none;
+            color: rgba(255, 255, 255, 0.88);
+            text-align: justify;
+            font-size: 1rem;
+            line-height: 1.75;
+            margin-bottom: 0;
+        }
+
+        /* ---------- Three timeline columns ---------- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 25px;
+            align-items: start;
+        }
+
+        .about-grid section {
+            padding: 0;
+        }
+
+        .group-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .group-head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .group-count {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background-color: var(--surface);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 18px;
+            padding-left: 24px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background-color: var(--line);
+        }
+
+        .t-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color 0.15s ease;
+        }
+
+        .t-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .t-item:hover {
+            border-color: var(--accent);
+        }
+
+        .t-item::before {
+            content: "";
+            position: absolute;
+            left: -24px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--bg-body);
+        }
+
+        .t-date {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .t-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--ink);
+            text-align: left;
+        }
+
+        .t-org {
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        .t-note {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .t-details {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-top: 4px;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media (max-width: 768px) {
+            .page-head {
+                padding: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .t-item {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#" class="active">About me</a></li>
+                <li><a href="projects.html">Project Page</a></li>
+                <li><a href="self_learning.html">Self-Learning</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="cv_sop.html">CV/Resume</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+
+                <div class="drawer-close-container">
+                    <div class="drawer-close-circle" id="drawer-close">
+                        <i class='bx bx-x'></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container about">
+
+        <header class="page-head" id="objective">
+            <h1>About Me</h1>
+            <p>
+                Hi, I am Md. Mamunar Rahoman Roton — a VLSI engineer with hands-on experience in IC Physical Design and
+                backend implementation flows, including floorplanning, CTS, place & route, timing closure, and physical
+                verification using industry EDA tools at advanced technology nodes. I am particularly interested in
+                digital system design, RTL development (SystemVerilog), and computer
+                architecture, especially CPU/GPU microarchitecture and high-performance, low-power computing systems. My
+                goal is to bridge architecture and physical implementation, contributing to efficient and scalable
+                semiconductor designs as a future Digital System Design Architect.
+            </p>
+        </header>
+
+        <div class="about-grid">
+
+            <section id="experience">
+                <div class="group-head">
+                    <h2>Experience</h2>
+                    <span class="group-count">2</span>
+                </div>
+
+                <div class="timeline">
+                    <div class="t-item">
+                        <div class="t-date">[20 July 2025] - [31 December 2025]</div>
+                        <h3 class="t-title">Assistant Engineer</h3>
+                        <div class="t-org">Ulkasemi Pvt. Limited, Bangladesh
+                            <span class="t-note">(On contract project of Synopsys Inc.)</span>
+                        </div>
+                        <div class="t-details">IC Physical Design, IC Physical Implementation Engineering</div>
+                    </div>
+
+                    <div class="t-item">
+                        <div class="t-date">[20 January 2025] - [19 July 2025]</div>
+                        <h3 class="t-title">Trainee Engineer</h3>
+                        <div class="t-org">Ulkasemi Pvt. Limited, Bangladesh</div>
+                        <div class="t-details">IC Physical Design, IC physical Implementation Engineering</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="training">
+                <div class="group-head">
+                    <h2>Training/Industrial Attachments</h2>
+                    <span class="group-count">3</span>
+                </div>
+
+                <div class="timeline">
+
+                    <div class="t-item">
+                        <div class="t-date">Completed - April 26, 2026</div>
+                        <h3 class="t-title">GPU Design in SystemVerilog</h3>
+                        <div class="t-org">SEMIRISE</div>
+                    </div>
+
+                    <div class="t-item">
+                        <div class="t-date">[01 July 2024] - [05 July 2024]</div>
+                        <h3 class="t-title">ASIC design flow and Analog design</h3>
+                        <div class="t-org">Neural Semiconductor Limited, Bangladesh</div>
+                    </div>
+
+                    <div class="t-item">
+                        <div class="t-date">[04 June 2024] - [13 June 2024]</div>
+                        <h3 class="t-title">Electrical Engineer Intern</h3>
+                        <div class="t-org">Energypac Engineering Limited, Bangladesh</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <div class="group-head">
+                    <h2>Education</h2>
+                    <span class="group-count">3</span>
+                </div>
+
+                <div class="timeline">
+                    <div class="t-item">
+                        <div class="t-date">[13 December 2020] - [27 January 2025]</div>
+                        <h3 class="t-title">Bachelor of science in Electrical and Electronic Engineering (EEE)</h3>
+                        <div class="t-org">Ahsanullah University of Science and Technology (AUST), Dhaka</div>
+                    </div>
+
+                    <div class="t-item">
+                        <div class="t-date">[2019]</div>
+                        <h3 class="t-title">Higher Secondary Certificate (HSC)</h3>
+                        <div class="t-org">Ullapara Science College, Sirajganj</div>
+                    </div>
+
+                    <div class="t-item">
+                        <div class="t-date">[2017]</div>
+                        <h3 class="t-title">Secondary School Certificate (SSC)</h3>
+                        <div class="t-org">Banga-Bandhu Adarsha High School (Galaxy School and College, Pabna)</div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- <section id="contact" style="line-height: 1.25">
+            <h2><i class="bx bx-group"></i>LET'S CONNECT</h2>
+            <p>Please feel free to contact me if you wish to discuss any ideas or explore professional collaboration. I
+                am always open to collaborating with others in my areas of interest.</p>
+
+            <div class="grid-3">
+                <a href="mailto:mamunar.edu@gmail.com" class="card-button">
+                    <div class="card-title"><i class='bx bx-envelope'></i> Email</div>
+                    <div class="card-content">mamunar.edu@gmail.com</div>
+                </a>
+                <a href="http://linkedin.com/in/mamunar-rahoman" target="_blank" class="card-button">
+                    <div class="card-title"><i class='bx bxl-linkedin-square'></i> LinkedIn</div>
+                    <div class="card-content">Mamunar Rahoman</div>
+                </a>
+                <a href="https://github.com/mamunarrahoman" target="_blank" class="card-button">
+                    <div class="card-title"><i class='bx bxl-github'></i> GitHub</div>
+                    <div class="card-content">Mamunar Rahoman</div>
+                </a>
+            </div>
+        </section> -->
+
+        <section id="contact" style="line-height: 1.25">
+            <h2>LET'S CONNECT</h2>
+            <p>Please feel free to contact me if you wish to discuss any ideas or explore professional
+                collaboration. I am always open to collaborating with others in my areas of interest.</p>
+
+            <div class="connect-list">
+                <a href="mailto:mamunar.edu@gmail.com" class="connect-item">
+                    <span class="connect-icon"><i class='bx bx-envelope'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">Email</span>
+                        <span class="connect-value">mamunar.edu@gmail.com</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+                <a href="http://linkedin.com/in/mamunar-rahoman" target="_blank" class="connect-item">
+                    <span class="connect-icon"><i class='bx bxl-linkedin-square'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">LinkedIn</span>
+                        <span class="connect-value">Mamunar Rahoman</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+                <a href="https://github.com/mamunarrahoman" target="_blank" class="connect-item">
+                    <span class="connect-icon"><i class='bx bxl-github'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">GitHub</span>
+                        <span class="connect-value">Mamunar Rahoman</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+
+    </footer>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const drawerClose = document.getElementById('drawer-close');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        // Toggle Mobile Drawer Viewport Panel
+        navToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('show-menu');
+            const icon = navToggle.querySelector('i');
+            icon.className = navMenu.classList.contains('show-menu') ? 'bx bx-x' : 'bx bx-menu';
+            e.stopPropagation();
+        });
+
+        // Close Drawer Panel upon trigger of bottom centered inner circle cross switch
+        drawerClose.addEventListener('click', () => {
+            navMenu.classList.remove('show-menu');
+            navToggle.querySelector('i').className = 'bx bx-menu';
+        });
+
+        // Close Drawer when anchor links inside drawer scope get clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            });
+        });
+
+        // Collapse open menu state if pointer registers completely outside drawer shell
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

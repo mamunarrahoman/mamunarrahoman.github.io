@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Weight Machine with Metal Detection technology | MMRR</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/project.css">
+</head>
+
+<body class="project-page">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#learning">Learning</a></li>
+                <li><a href="../../index.html#research">Research</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+                <div class="drawer-close-container">
+                    <div class="drawer-close-circle" id="drawer-close">
+                        <i class='bx bx-x'></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <header class="top">
+<p class="kicker">Project</p>
+<h1>Digital Weight Machine with Metal Detection technology</h1>
+<ul><li>Undergraduate, Semester break</li><li>Arduino IDE</li></ul>
+</header>
+
+        
+
+        <section class="note">
+            <h2>Objective</h2>
+<p>
+                The objective of this project is to design and implement a system capable of measuring the weight of an
+                object and displaying the result on an OLED screen. Additionally, the system identifies whether the
+                object is metallic or non-metallic and presents this information in real time.
+            </p>
+        </section>
+
+        
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/digital_weight_machine/project_image.jpg" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Hardware implementation of digital weight machine
+                with metal detection technology.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/digital_weight_machine/circuit_diagram.jpg" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Circuit diagram of digital weight machine with metal
+                detection technology.
+            </p>
+        </section>
+
+        <details class="code"><summary>View code: Project Code</summary>
+<section class="code-block">
+            <div class="viewer-box"
+                data-src="https://raw.githubusercontent.com/mamunarrahoman/Digital_Weight_Machine/main/Arduino%20Code/digital_weight_machine.ino">
+                
+                <div class="viewer-meta"></div>
+                <div class="viewer-editor">Loading...</div>
+                <div class="viewer-status"></div>
+            </div>
+        </section>
+</details>
+
+        <section class="note">
+            <div class="grid-3">
+                <a href="https://github.com/mamunarrahoman/Digital_Weight_Machine/blob/main/Weight_machine.ino" target="_blank"
+                    class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> Project code</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+            </div>
+        </section>
+
+        
+    </div>
+
+    <footer>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            function escapeHTML(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            function highlight(text, name) {
+                const lines = text.split("\n");
+                const keywords = [
+                    "set", "proc", "if", "else", "foreach", "for", "while",
+                    "module", "endmodule", "assign", "always", "begin", "end",
+                    "input", "output", "wire", "reg", "logic", "parameter"
+                ];
+
+                return lines.map(line => {
+                    let safe = escapeHTML(line);
+                    let commentStart = safe.length;
+
+                    const marker = /\.(v|sv|ino|c|cpp|h)$/.test(name) ? "//" : /\.m$/.test(name) ? "%" : "#";
+                    const at = safe.indexOf(marker);
+                    if (at !== -1) commentStart = at;
+
+                    let code = safe.substring(0, commentStart);
+                    let comment = safe.substring(commentStart);
+
+                    keywords.forEach(k => {
+                        const r = new RegExp("\\b" + k + "\\b", "g");
+                        code = code.replace(r, `<span class="kw">${k}</span>`);
+                    });
+
+                    if (commentStart !== safe.length) {
+                        comment = `<span class="com">${comment}</span>`;
+                    } else {
+                        comment = "";
+                    }
+                    return code + comment;
+                }).join("\n");
+            }
+
+            // Universal execution over all boxes relative to their content placement
+            document.querySelectorAll(".viewer-box").forEach(async (box) => {
+                const fileURL = box.getAttribute("data-src");
+                const metaEl = box.querySelector(".viewer-meta");
+                const editorEl = box.querySelector(".viewer-editor");
+                const statusEl = box.querySelector(".viewer-status");
+
+                if (metaEl) metaEl.textContent = fileURL;
+
+                try {
+                    if (statusEl) statusEl.textContent = "Loading file...";
+                    const res = await fetch(fileURL);
+                    if (!res.ok) throw new Error(res.status);
+                    const text = await res.text();
+
+                    if (editorEl) editorEl.innerHTML = highlight(text, fileURL);
+                    if (statusEl) statusEl.textContent = "Loaded successfully";
+                } catch (e) {
+                    if (editorEl) editorEl.textContent = "Error loading file";
+                    if (statusEl) statusEl.textContent = "Failed";
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const drawerClose = document.getElementById('drawer-close');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        navToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('show-menu');
+            const icon = navToggle.querySelector('i');
+            if (navMenu.classList.contains('show-menu')) {
+                icon.className = 'bx bx-x';
+            } else {
+                icon.className = 'bx bx-menu';
+            }
+            e.stopPropagation();
+        });
+
+        drawerClose.addEventListener('click', () => {
+            navMenu.classList.remove('show-menu');
+            navToggle.querySelector('i').className = 'bx bx-menu';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

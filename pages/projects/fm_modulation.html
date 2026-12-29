@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Transmit and Receive using Frequency Modulator and PLL (Phase-Locked Loop) Demodulator | MMRR</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/project.css">
+</head>
+
+<body class="project-page">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#learning">Learning</a></li>
+                <li><a href="../../index.html#research">Research</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+                <div class="drawer-close-container">
+                    <div class="drawer-close-circle" id="drawer-close">
+                        <i class='bx bx-x'></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <header class="top">
+<p class="kicker">Project</p>
+<h1>Signal Transmit and Receive using Frequency Modulator and PLL (Phase-Locked Loop) Demodulator</h1>
+<ul><li>Undergraduate, 3rd Year 2nd Semester</li><li>MATLAB</li></ul>
+</header>
+
+        
+
+        <section class="note">
+            <h2>Objective</h2>
+<p>
+                The objective of this project is to create a virtual representation of a signal transmission system
+                using an FM modulator and a PLL-based demodulator in MATLAB. The project aims to simulate the modulation
+                and demodulation processes, analyze the system performance, and provide a visual understanding of
+                frequency modulation and signal recovery in communication systems.
+            </p>
+        </section>
+
+        
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/block_diagram.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Bock Diagram for MATLAB Graphical User Interface
+                (GUI) of FM modulation and demonstration
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/project_interface.PNG" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Graphical User Interface of signal transmission
+                system.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Abstract</h2>
+<p>
+                Frequency modulation (FM) and demodulation are essential techniques used in various communication
+                systems to transmit and extract information. This abstract provides an overview of the principles,
+                processes, and applications of FM modulation and demodulation. FM is a modulation technique that
+                involves varying the frequency of a carrier signal in proportion to the instantaneous amplitude of a
+                modulating signal. This abstract explains the basic principles behind FM modulation, including the
+                concepts of frequency deviation and modulation index, which determine the extent of frequency variation
+                and the fidelity of the modulated signal. It also discusses the advantages of FM, such as its resistance
+                to noise interference and its ability to provide high-fidelity transmission. Demodulation is the process
+                of extracting the original modulating signal from the FM-modulated carrier. This abstract describes
+                various demodulation techniques, including popular methods such as frequency discriminators and
+                phase-locked loops (PLL). It highlights the importance of demodulation in recovering the original
+                information and the challenges associated with accurate demodulation in the presence of noise and other
+                distortions. The abstract also explores the applications of FM modulation and demodulation in different
+                communication systems, such as FM radio broadcasting, two-way radio communication, and wireless data
+                transmission. It emphasizes the widespread use of FM in industries ranging from entertainment to public
+                safety, highlighting its ability to provide clear audio and robust signal transmission. In conclusion,
+                this abstract emphasizes the significance of FM modulation and demodulation in modern communication
+                systems. It highlights the importance of understanding the principles and techniques of FM modulation
+                and demodulation to ensure efficient and reliable communication in various domains.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Keywords</h2>
+<p>
+                Frequency Modulation, Frequency Demodulation, Carrier Signal, Frequency Deviation, Fidelity of Signal,
+                Interference, Phase-Locked Loop(PLL).
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Introduction</h2>
+<p>
+                Frequency modulation (FM) and demodulation are fundamental concepts in the field of telecommunications
+                and radio broadcasting. FM is a modulation technique used to transmit information through changes in the
+                carrier signal's frequency, while demodulation is the process of extracting the original information
+                from the modulated signal. In the world of wireless communication, FM has gained significant popularity
+                due to its robustness against noise and interference. It is widely used in applications such as FM radio
+                broadcasting, two-way radio communication, mobile communication, and even television audio transmission.
+                FM works by varying the frequency of the carrier signal in proportion to the instantaneous amplitude of
+                the modulating signal. The modulating signal contains the information to be transmitted, such as speech,
+                music, or data. As the amplitude of the modulating signal changes, the frequency of the carrier signal
+                also varies, resulting in a modulated waveform. Demodulation, on the other hand, is the process of
+                extracting the original information from the modulated signal. The demodulator detects the variations in
+                the carrier signal's frequency caused by the modulation and converts them back into the original
+                modulating signal. This allows the receiver to reconstruct the original audio or data. One of the key
+                advantages of FM is its ability to preserve signal quality even in the presence of noise. Since the
+                information is encoded in the changes in frequency rather than the amplitude, FM signals are less
+                susceptible to amplitude-based noise and distortion. This makes FM a preferred choice for applications
+                where signal fidelity is crucial. The demodulation process typically involves using an FM demodulator
+                circuit or receiver, which detects and isolates the frequency variations in the received signal. This
+                can be achieved through various techniques such as frequency discriminators, phase-locked loops (PLL),
+                or quadrature detectors. In conclusion, frequency modulation and demodulation play a vital role in
+                modern telecommunications systems. FM allows for the transmission of high-quality audio and data signals
+                while providing robustness against noise and interference. Demodulation enables the extraction of the
+                original information from the modulated signal, enabling its utilization in various communication
+                applications.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Mathematical Concept</h2>
+<p>
+                Frequency modulation (FM), the amplitude of the carrier is kept constant but the frequency fc of the
+                carrier is varied by the modulating signal. The carrier frequency fc varier at the rate of the signal
+                frequency fs , the frequency deviation being proportional to the instantaneous amplitude of the
+                modulation signal. The maximum frequency deviation is (fc(max)-fc) and occurs at the peak voltage of the
+                modulating signal. Suppose a modulating sine-wave signal es=EsCos(ɷst) is used to vary the carrier
+                frequency fc. Let the change in carrier frequency be kes where k is a constant known as the frequency
+                deviation constant. The instantaneous carrier frequency fi is given by, fi =fc+kes; fi=fc+kEs cosɷs t
+            </p>
+            <p>
+                Frequency Modulation Wave Equation : In Frequency modulation, the carrier frequency is varied
+                sinusoidally at signal frequency. The instantaneous deviation in frequency from the carrier is
+                proportional to the instantaneous amplitude of the modulating signal. Thus the instantaneous angular
+                frequency of FM is given by ; ɷ_i=ɷ_c+Δɷ_c cosɷ_s t; Total phase angle θ=ɷt so that if ɷ is variable
+                then, θ=∫ɷ_t dt [integration limit 0 to t] ; θ=∫(ɷ_t +Δɷ_c cosɷ_s t)dt [integration limit 0 to t].
+                Finally, θ=ɷ_c t+(Δɷ_c)/ɷ_s. The term (Δɷ_c)/ɷ_s is called modulation index mf, θ=ɷ_c t+m_f sinɷ_s t.
+                The instantaneous value of FM voltage wave is given by : e=E_c cosθ, e=E_c cos⁡(ɷ_c t+m_f sinɷ_s t),
+                This is(Equation 1) the general voltage equation of a FM wave. The modulation index is the ratio of
+                maximum frequency deviation (Δf) to the frequency of the modulating signal i.e: Modulation index,
+                m_f=Δɷ_c/ɷ_s =(f_(c(max))-f_c)/f_s =Δf/f_s , For, m_f greater than 1 : Wide Band Modulation; m_f less
+                than 1: Narrow Band Modulation
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Frequency Spectrum</h2>
+<p>
+                If f_c and f_s are the carrier and signal frequencies respectively, then FM spectrum will have the
+                following frequencies : f_c ; f_c±f_s ; f_c±2f_s ; f_c±3f_s and so on. Here, f_c f_c+f_s ; f_c+2f_s ;
+                f_c+3f_s are the Upper Side Band and f_c-f_s ; f_c- ; f_c-3f_s are the Lower Side Band frequencies.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/block_diagram_2.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Block Diagram for Phase-Locked Loop Demodulator.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Frequency Demodulation using PLL</h2>
+<p>
+                As the message signal is modulated it is necessary to demodulate the modulated signal for separating the
+                message signal from the modulated signal. The common term is used for demodulation of Frequency
+                modulated signal is Phase-Locked Loop feedback controlled demodulator for demodulating the Frequency
+                Modulated signal. Figure 1.4 : Block Diagram for Phase-Locked Loop Demodulator. Here, VCO for Voltage
+                Controlled Oscillator.The Basic aim of a PLL is to lock (or synchronize) the instantaneous angle of a
+                VCO output to the instantaneous angle of a signal that is given as input to the PLL. In the case of
+                demodulation of FM, the input signal to PLL is the received FM signal.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Conclusion</h2>
+<p>
+                Now a days Frequency modulation method is most popular in live radio broadcasting. Frequency Modulation
+                basically works by changing the carrier frequency with respect to message signal. The reason of shifting
+                from Amplitude Modulation to Frequency Modulation is, signal to noise ration is much better for
+                frequency modulation than amplitude modulation and also FM consume less power than AM and well defined
+                service areas for given transmitted power. Also FM has smaller geographical interference between
+                neighboring stations. Also there are some limitations of Frequency Modulation such as it has much more
+                Bandwidth and its very complicated process for signal Modulation and Demodulation finally it has complex
+                steps to transmit signal and reconstruct the transmitted signal from modulated signal using demodulator
+                system.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/sine_wave.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Instantaneous Frequency vs. Time Curve. A graph
+                of
+                fi versus time is shown in Figure. 1.1. It is important to note that it is frequency-time curve and not
+                amplitude-time curve. The factor represents the maximum frequency deviation and is denoted by Δf i.e.
+                Maximum frequency deviation,
+
+                Δf=kEs and fi =fc+Δfcosɷs t
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/3_wave.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Simulation Analysis for Frequency Modulation. A
+                graph of time vs. amplitude is shown in Figure 1.2. It is the instantaneous response of the carrier
+                signal frequency while changing the amplitude of the message signal. This indicates this system is
+                working according to the theory of frequency modulation.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/3_wave.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Frequency Spectrum for Frequency Modulated
+                Signal. A
+                graph of the frequency vs. frequency spectrum is shown in Figure 1.3.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/fm_modulation/final_output.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Simulation Analysis for PLL Demodulator. A graph
+                of
+                Time vs Amplitude shown in Figure 1.3 . It is the output response of modulated signal at the different
+                point the PLL demodulator. Finally at the outer end of the PLL demodulator reconstruct the transmitted
+                signal from the Frequency signal.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Learnings</h2>
+
+            <ul>
+                <li>Gained hands-on experience in implementing different types of digital
+                    filters for effective signal filtration.</li>
+                <li>Improved understanding of IIR and FIR filter behavior, performance, and
+                    stability considerations.</li>
+                <li>Strengthened skills in analyzing frequency and phase spectra using
+                    MATLAB.</li>
+                <li>Learned to tune and optimize filter parameters to achieve improved noise
+                    removal in ECG signals.</li>
+            </ul>
+        </section>
+
+        <section class="note">
+            <h2>Learnings</h2>
+
+            <ul>
+                <li>Gained hands-on experience in simulating a complete FM communication
+                    system using MATLAB, including both modulation and demodulation processes.</li>
+                <li>Learned the practical implementation of FM modulation, including
+                    understanding frequency deviation, modulation index, and signal waveform generation.</li>
+                <li>Developed skills in Phase-Locked Loop (PLL) demodulation and
+                    understanding its role in recovering the original message signal from a modulated carrier.</li>
+                <li>Enhanced understanding of signal spectra, including sidebands, bandwidth
+                    considerations, and their implications for communication systems.</li>
+                <li>Strengthened knowledge of numerical and graphical simulation techniques
+                    in MATLAB for analyzing signal behavior and system performance.</li>
+                <li>Improved ability to connect theoretical concepts with practical
+                    implementation, including troubleshooting issues such as signal distortion, noise effects, and
+                    system synchronization.</li>
+            </ul>
+        </section>
+
+        <section class="note">
+            <h2>My role in this project</h2>
+<p>
+                I was responsible for the complete design and implementation of the FM communication system in MATLAB.
+                This included simulating the FM modulation process, developing the PLL-based demodulator, and verifying
+                the recovered message signal. I also handled MATLAB coding, waveform visualization, and frequency
+                spectrum analysis. Through this project, I ensured accurate system behavior and demonstrated the
+                practical application of theoretical communication concepts.
+            </p>
+        </section>
+
+        <details class="code"><summary>View code: Project Code</summary>
+<section class="code-block">
+            <div class="viewer-box"
+                data-src="https://raw.githubusercontent.com/mamunarrahoman/FM_Modulation/main/project_code.m">
+                
+                <div class="viewer-meta"></div>
+                <div class="viewer-editor">Loading...</div>
+                <div class="viewer-status"></div>
+            </div>
+        </section>
+</details>
+
+        <section class="note">
+            <p style="text-align: center;"><strong>NOTE: </strong>To run the exe file, make sure MATLAB is
+                installed on your system.
+            </p>
+        </section>
+
+
+        <section class="note">
+            <div class="grid-3">
+                <a href="https://github.com/mamunarrahoman/FM_Modulation/blob/main/project_code.m" target="_blank"
+                    class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> Project code</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+                <a href="https://github.com/mamunarrahoman/FM_Modulation/blob/main/FM.zip" target="_blank"
+                    class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> Download app</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+                <a href="https://github.com/mamunarrahoman/FM_Modulation/blob/main/communication.mlapp" target="_blank"
+                    class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> MATLAB GUI File</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+
+            </div>
+        </section>
+
+        
+    </div>
+
+    <footer>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            function escapeHTML(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            function highlight(text, name) {
+                const lines = text.split("\n");
+                const keywords = [
+                    "set", "proc", "if", "else", "foreach", "for", "while",
+                    "module", "endmodule", "assign", "always", "begin", "end",
+                    "input", "output", "wire", "reg", "logic", "parameter"
+                ];
+
+                return lines.map(line => {
+                    let safe = escapeHTML(line);
+                    let commentStart = safe.length;
+
+                    const marker = /\.(v|sv|ino|c|cpp|h)$/.test(name) ? "//" : /\.m$/.test(name) ? "%" : "#";
+                    const at = safe.indexOf(marker);
+                    if (at !== -1) commentStart = at;
+
+                    let code = safe.substring(0, commentStart);
+                    let comment = safe.substring(commentStart);
+
+                    keywords.forEach(k => {
+                        const r = new RegExp("\\b" + k + "\\b", "g");
+                        code = code.replace(r, `<span class="kw">${k}</span>`);
+                    });
+
+                    if (commentStart !== safe.length) {
+                        comment = `<span class="com">${comment}</span>`;
+                    } else {
+                        comment = "";
+                    }
+                    return code + comment;
+                }).join("\n");
+            }
+
+            // Universal execution over all boxes relative to their content placement
+            document.querySelectorAll(".viewer-box").forEach(async (box) => {
+                const fileURL = box.getAttribute("data-src");
+                const metaEl = box.querySelector(".viewer-meta");
+                const editorEl = box.querySelector(".viewer-editor");
+                const statusEl = box.querySelector(".viewer-status");
+
+                if (metaEl) metaEl.textContent = fileURL;
+
+                try {
+                    if (statusEl) statusEl.textContent = "Loading file...";
+                    const res = await fetch(fileURL);
+                    if (!res.ok) throw new Error(res.status);
+                    const text = await res.text();
+
+                    if (editorEl) editorEl.innerHTML = highlight(text, fileURL);
+                    if (statusEl) statusEl.textContent = "Loaded successfully";
+                } catch (e) {
+                    if (editorEl) editorEl.textContent = "Error loading file";
+                    if (statusEl) statusEl.textContent = "Failed";
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const drawerClose = document.getElementById('drawer-close');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        navToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('show-menu');
+            const icon = navToggle.querySelector('i');
+            if (navMenu.classList.contains('show-menu')) {
+                icon.className = 'bx bx-x';
+            } else {
+                icon.className = 'bx bx-menu';
+            }
+            e.stopPropagation();
+        });
+
+        drawerClose.addEventListener('click', () => {
+            navMenu.classList.remove('show-menu');
+            navToggle.querySelector('i').className = 'bx bx-menu';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

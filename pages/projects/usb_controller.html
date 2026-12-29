@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-chip design of a unidirectional data transmitter using serial and parallel data communication modes | MMRR</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/project.css">
+</head>
+
+<body class="project-page">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../index.html#about">About</a></li>
+                <li><a href="../../index.html#projects">Projects</a></li>
+                <li><a href="../../index.html#skills">Skills</a></li>
+                <li><a href="../../index.html#learning">Learning</a></li>
+                <li><a href="../../index.html#research">Research</a></li>
+                <li><a href="../../index.html#contact">Contact</a></li>
+                <div class="drawer-close-container">
+                    <div class="drawer-close-circle" id="drawer-close">
+                        <i class='bx bx-x'></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <header class="top">
+<p class="kicker">Project</p>
+<h1>Full-chip design of a unidirectional data transmitter using serial and parallel data communication modes</h1>
+<ul><li>Undergraduate, 4th Year 2nd Semester</li><li>ModelSim</li><li>Xilinx Vivado (RTL and Testbencg)</li><li>Cadence Genus (Synthesis)</li><li>Cadence Innovus (PnR)</li></ul>
+</header>
+
+        
+
+        <section class="note">
+            <h2>Objective</h2>
+<p>
+                The project aimed to develop a system capable of supporting unidirectional serial and parallel data
+                communication, with a selectable mode to determine which communication method will be used. This system
+                was then integrated with a game console, providing two communication modes: Normal Mode and Gaming Mode.
+                In Normal Mode (or Navigation Mode), serial data communication is used, while in Gaming Mode, parallel
+                data communication is employed to achieve faster data transfer at a lower clock frequency, optimizing
+                performance for gaming applications.
+            </p>
+            <p>
+                After developing and implementing the system using Verilog, we performed the full Place and Route (PnR)
+                flow, successfully completing the project as a full-chip design.
+            </p>
+
+            <h2>NOTE</h2>
+<p>
+                No STA analysis and sign-off checks were performed for this project; the focus was on verifying the
+                results obtained directly from the PnR flow.
+            </p>
+        </section>
+
+        
+
+        <section class="note">
+            <h2>HDL Used</h2>
+<p> Verilog</p>
+        </section>
+
+        <section class="note">
+            <h2>Technology Node</h2>
+<p> 45nm</p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/collage.jpg" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Visual representation of start to end process.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Abstract</h2>
+<p>
+                This project focuses on the full-chip design of a unidirectional USB transmitter using both serial and
+                parallel data communication modes. The chip's functionality is specifically tailored to handle input and
+                output tasks via distinct communication methods. Input signals include a clock, reset, and control bits,
+                which are processed to generate corresponding parallel or serial output data streams. The design process
+                involved detailed I/O pin planning, finite state machine (FSM) design, and flow optimization.
+                Verification was conducted using Verilog testbench code on ModelSim, and the final chip schematic was
+                synthesized and optimized through Cadence Genus and Innovus tools. The design underwent several stages
+                of optimization, including clock tree synthesis (CTS) and physical verification(we just check the report
+                from Innovus and tried to optimize the issues that occurred in PnR stage), with the final results
+                showing minimal violations. This work demonstrates a robust approach to USB transmitter (we are defining
+                this project as USB controller) design, balancing functional requirements with hardware constraints to
+                achieve an efficient implementation.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/usb_controller_fsm_diagram-01.jpg"
+                    alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>FSM diagram.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Methodology</h2>
+
+            <ul>
+                <li>Design Specification and Requirement Analysis.</li>
+                <li>I/O Pin Planning and IO PAD implementation.</li>
+                <li>Finite State Machine (FSM) Design.</li>
+                <li>RTL Design with verilog. (ModelSim).</li>
+                <li>Verification using Verilog. Testbench (ModelSim & Xilinx vivado).</li>
+                <li>Physical Design and Optimization. (Cadence Innovus).</li>
+                <li>Physical Verification. (Cadence Innovus built in system).</li>
+            </ul>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/RTL_schematic.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>RTL to block level representation using Xilinx
+                Vivado.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/Testbench_output.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>RTL functionality verification with verilog
+                testbench and it's waveform.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/testbench_1.PNG" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>RTL functionality Cross verification from Xilinx
+                Vivado.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/schematic_crope.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Schematic diagram after RTL synthesis using Cadence
+                Genus.
+            </p>
+        </section>
+
+        <section class="shot">
+            <div class="banner-image-container">
+                <img src="../../assest/project/usb_controller/data.png" alt="Project figure" loading="lazy">
+            </div>
+        </section>
+
+        <section class="note">
+            <p class="caption"><strong>Figure: </strong>Final result summary and constrains that we
+                applied.
+            </p>
+        </section>
+
+        <section class="note">
+            <h2>Learnings</h2>
+
+            <ul>
+                <li>Gained hands-on experience in designing and analyzing FSM (Finite State
+                    Machine) diagrams.</li>
+                <li>Improved proficiency in Verilog along with developing and verifying
+                    designs using Verilog testbenches.</li>
+                <li>Understood the synthesis flow, including RTL-to-gate-level conversion
+                    steps.</li>
+                <li>Learned the basics of placement and routing (PnR) using GUI-based EDA
+                    tools.</li>
+                <li>Basic idea of Input files of PnR. (SDC, LEF, LIB,DEF) </li>
+                <li>GDS extraction from Innovus and reopen it from virtuoso. </li>
+            </ul>
+        </section>
+
+        <section class="note">
+            <h2>Learnings</h2>
+
+            <ul>
+                <li>During verification of the Verilog design with the testbench in serial
+                    communication mode, we observed that data transfer required at least 8 clock cycles, since the
+                    serial communication was implemented using an 8-bit register. This required fine-tuning of the input
+                    signal pulse width to ensure correct output behavior. Through this, we gained practical
+                    understanding of timing budgeting.</li>
+                <li>While integrating I/O PADs, we initially faced difficulties because we
+                    were only familiar with conventional Verilog design. With guidance from our respected faculty
+                    members, we were able to successfully implement the I/O PADs and complete the top-level design.</li>
+            </ul>
+        </section>
+
+        <section class="note">
+            <h2>My role in this project</h2>
+
+            <ul>
+                <li>I served as the Team Lead for this project. The core idea of developing
+                    a data communication system with both serial and parallel communication modes originated from me. I
+                    designed the FSM architecture and developed the Verilog code along with the testbench for functional
+                    verification.</li>
+                <li>Additionally, I was responsible for the entire Placement and Routing
+                    (PnR) stage and ensured smooth coordination within the team. I closely monitored progress,
+                    collaborated actively with teammates, and guided technical decisions throughout the project.</li>
+            </ul>
+            <p>
+                Finally, we successfully completed the full-chip implementation, and our project was recognized as the
+                best project of the section.
+            </p>
+        </section>
+
+        <details class="code"><summary>View code: RTL Code</summary>
+<section class="code-block">
+            <div class="viewer-box"
+                data-src="https://raw.githubusercontent.com/mamunarrahoman/usb_controller/main/Full_Chip_File/usb_controller_wpad.v">
+                
+                <div class="viewer-meta"></div>
+                <div class="viewer-editor">Loading...</div>
+                <div class="viewer-status"></div>
+            </div>
+        </section>
+</details>
+
+        <details class="code"><summary>View code: Testbench Code</summary>
+<section class="code-block">
+            <div class="viewer-box"
+                data-src="https://raw.githubusercontent.com/mamunarrahoman/usb_controller/main/Full_Chip_File/usb_controller_tb.v">
+                
+                <div class="viewer-meta"></div>
+                <div class="viewer-editor">Loading...</div>
+                <div class="viewer-status"></div>
+            </div>
+        </section>
+</details>
+
+        <details class="code"><summary>View code: Synthesis Flow</summary>
+<section class="code-block">
+            <div class="viewer-box"
+                data-src="https://raw.githubusercontent.com/mamunarrahoman/usb_controller/main/Full_Chip_File/synthesis_script.tcl">
+                
+                <div class="viewer-meta"></div>
+                <div class="viewer-editor">Loading...</div>
+                <div class="viewer-status"></div>
+            </div>
+        </section>
+</details>
+
+        <section class="note">
+            <div class="grid-3">
+                <a href="https://github.com/mamunarrahoman/usb_controller/blob/main/Full_Chip_File/usb_controller_wpad.v"
+                    target="_blank" class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> RTL Code</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+                <a href="https://github.com/mamunarrahoman/usb_controller/blob/main/Full_Chip_File/usb_controller_tb.v"
+                    target="_blank" class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i>Testbench Code</div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+
+                <a href="https://github.com/mamunarrahoman/usb_controller/blob/main/Full_Chip_File/synthesis_script.tcl"
+                    target="_blank" class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> Synthesis Flow
+                    </div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1nwQz6iwArKV1OUMcDO1uYsqXgLk9PLz0/view?usp=drive_link"
+                    target="_blank" class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> project report
+                    </div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+                <a href="https://docs.google.com/presentation/d/1NMc-4vJ22AJyuz9sqd8UQVaTte9LwIhq/edit?usp=drive_link&ouid=109592186456280608192&rtpof=true&sd=true"
+                    target="_blank" class="card-button">
+                    <div class="card-title"><i class="bx bx-file"></i> Project presentation
+                    </div>
+                    <div class="card-content">Click to explore</div>
+                </a>
+            </div>
+        </section>
+
+        
+    </div>
+
+    <footer>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            function escapeHTML(str) {
+                return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            function highlight(text, name) {
+                const lines = text.split("\n");
+                const keywords = [
+                    "set", "proc", "if", "else", "foreach", "for", "while",
+                    "module", "endmodule", "assign", "always", "begin", "end",
+                    "input", "output", "wire", "reg", "logic", "parameter"
+                ];
+
+                return lines.map(line => {
+                    let safe = escapeHTML(line);
+                    let commentStart = safe.length;
+
+                    const marker = /\.(v|sv|ino|c|cpp|h)$/.test(name) ? "//" : /\.m$/.test(name) ? "%" : "#";
+                    const at = safe.indexOf(marker);
+                    if (at !== -1) commentStart = at;
+
+                    let code = safe.substring(0, commentStart);
+                    let comment = safe.substring(commentStart);
+
+                    keywords.forEach(k => {
+                        const r = new RegExp("\\b" + k + "\\b", "g");
+                        code = code.replace(r, `<span class="kw">${k}</span>`);
+                    });
+
+                    if (commentStart !== safe.length) {
+                        comment = `<span class="com">${comment}</span>`;
+                    } else {
+                        comment = "";
+                    }
+                    return code + comment;
+                }).join("\n");
+            }
+
+            // Universal execution over all boxes relative to their content placement
+            document.querySelectorAll(".viewer-box").forEach(async (box) => {
+                const fileURL = box.getAttribute("data-src");
+                const metaEl = box.querySelector(".viewer-meta");
+                const editorEl = box.querySelector(".viewer-editor");
+                const statusEl = box.querySelector(".viewer-status");
+
+                if (metaEl) metaEl.textContent = fileURL;
+
+                try {
+                    if (statusEl) statusEl.textContent = "Loading file...";
+                    const res = await fetch(fileURL);
+                    if (!res.ok) throw new Error(res.status);
+                    const text = await res.text();
+
+                    if (editorEl) editorEl.innerHTML = highlight(text, fileURL);
+                    if (statusEl) statusEl.textContent = "Loaded successfully";
+                } catch (e) {
+                    if (editorEl) editorEl.textContent = "Error loading file";
+                    if (statusEl) statusEl.textContent = "Failed";
+                }
+            });
+        });
+    </script>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const drawerClose = document.getElementById('drawer-close');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        navToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('show-menu');
+            const icon = navToggle.querySelector('i');
+            if (navMenu.classList.contains('show-menu')) {
+                icon.className = 'bx bx-x';
+            } else {
+                icon.className = 'bx bx-menu';
+            }
+            e.stopPropagation();
+        });
+
+        drawerClose.addEventListener('click', () => {
+            navMenu.classList.remove('show-menu');
+            navToggle.querySelector('i').className = 'bx bx-menu';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

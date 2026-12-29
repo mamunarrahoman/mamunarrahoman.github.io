@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | MMRR</title>
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* =========================================================
+           Projects page v2 — new layout.
+           Uses only your existing colors, background and font
+           (all values come from the variables in style.css).
+           Tokens live on .projects so nothing depends on <body>.
+        ========================================================= */
+        /* ---------- Let's Connect: dark panel ---------- */
+        #contact {
+            margin-top: 25px;
+            background-color: var(--ink);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 26px;
+        }
+
+        #contact h2 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin: 0 0 10px;
+        }
+
+        #contact p {
+            color: rgba(255, 255, 255, 0.85);
+            text-align: left;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .connect-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+        }
+
+        .connect-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            color: #ffffff;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .connect-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+
+        .connect-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.12);
+            font-size: 1.35rem;
+        }
+
+        .connect-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .connect-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .connect-value {
+            font-size: 0.93rem;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .connect-go {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .connect-item:hover .connect-go {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .page-head {
+                padding: 22px;
+            }
+
+            .course-head {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .course-card,
+            .chip {
+                transition: none;
+            }
+        }
+
+        .projects {
+            --ink: var(--primary-color);
+            --line: var(--border-color);
+            --surface: var(--card-bg);
+            --accent: var(--accent-color);
+            padding-top: 8px;
+            padding-bottom: 56px;
+        }
+
+        /* ---------- Header panel ---------- */
+        .page-head {
+            background-color: var(--ink);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .page-head h1 {
+            color: #ffffff;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+            margin-bottom: 14px;
+        }
+
+        .page-head p {
+            max-width: none;
+            color: rgba(255, 255, 255, 0.86);
+            text-align: justify;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .chip {
+            font-family: inherit;
+            font-size: 0.85rem;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background-color: transparent;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .chip:hover {
+            border-color: #ffffff;
+        }
+
+        .chip.active {
+            background-color: #ffffff;
+            border-color: #ffffff;
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .chip .n {
+            margin-left: 6px;
+            opacity: 0.7;
+            font-size: 0.78rem;
+        }
+
+        .chip:focus-visible,
+        .proj-link:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Category groups ---------- */
+        .group {
+            margin-top: 15px;
+        }
+
+        .group-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .group-head h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .group-count {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background-color: var(--surface);
+        }
+
+        .proj-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .proj-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 18px;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color 0.15s ease;
+        }
+
+        .proj-card:hover {
+            border-color: var(--accent);
+        }
+
+        .proj-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .proj-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 650;
+            line-height: 1.4;
+            color: var(--ink);
+            text-align: justify;
+        }
+
+        .status-pill {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background-color: rgba(220, 38, 38, 0.1);
+            color: #dc2626;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.74rem;
+            padding: 3px 9px;
+            border-radius: 5px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--line);
+        }
+
+        .proj-link {
+            margin-top: auto;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .proj-link:hover {
+            color: var(--ink);
+        }
+
+        @media (max-width: 768px) {
+            .page-head {
+                padding: 22px;
+            }
+
+            .proj-head {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .proj-card,
+            .chip {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="../index.html" style="color: #ffffff; text-decoration: none;">MMRR</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About me</a></li>
+                <li><a href="#" class="active">Project Page</a></li>
+                <li><a href="self_learning.html">Self-Learning</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="cv_sop.html">CV/Resume</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+
+                <div class="drawer-close-container">
+                    <div class="drawer-close-circle" id="drawer-close">
+                        <i class='bx bx-x'></i>
+                    </div>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container projects">
+
+        <header class="page-head">
+            <h1>Projects</h1>
+            <p>
+                Below are several projects I completed during my university years. Most of these projects were
+                conducted, designed, and implemented independently by me, with the consent of my team members, as I
+                enjoy taking full ownership of the work. From time to time, I discussed ideas and approaches with my
+                teammates and incorporated their recommendations when solving problems. After completing each
+                project, I presented it to my teammates to ensure they understood the design and implementation, and
+                they were satisfied with the outcomes. Some projects were part of coursework, while others were
+                pursued independently during my free time.
+            </p>
+
+            <div class="filter-bar" id="filter-bar">
+                <button class="chip active" data-filter="all">All<span class="n">17</span></button>
+                <button class="chip" data-filter="technical">Technical skill development<span
+                        class="n">2</span></button>
+                <button class="chip" data-filter="academic">Academic<span class="n">11</span></button>
+                <button class="chip" data-filter="self-learning">Self-learning<span class="n">4</span></button>
+            </div>
+        </header>
+
+        <section class="group" data-category="technical">
+            <div class="group-head">
+                <h2>Technical skill development</h2>
+                <span class="group-count">2</span>
+            </div>
+            <div class="proj-grid">
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">PPA-Driven Design and Optimization of a Heterogeneous CPU–GPU SoC with
+                            Unified Shared Memory for High-Performance Computing.</h3>
+                        <span class="status-pill">Ongoing</span>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Yosys</span>
+                        <span class="tag">OpenRoad</span>
+                        <span class="tag">OpenSTA</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/phase2/asic_pd.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Complete RTL-to-GDS Flow Implementation and Verification of a 4-bit ALU
+                            Design.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">ModelSim</span>
+                        <span class="tag">Cadence Genus</span>
+                        <span class="tag">Cadence Innovus</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/back_end_flow.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="group" data-category="academic">
+            <div class="group-head">
+                <h2>Academic projects</h2>
+                <span class="group-count">11</span>
+            </div>
+            <div class="proj-grid">
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Full-chip design of a unidirectional data transmitter using serial and
+                            parallel data communication modes.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">ModelSim</span>
+                        <span class="tag">Xilinx Vivado</span>
+                        <span class="tag">Cadence Genus</span>
+                        <span class="tag">Cadence Innovus</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/usb_controller.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Schematic and Layout Design of a Low-Power Multiplexer-Based 1-Bit Full
+                            Adder Circuit.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Cadence Virtuoso</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/mbfa_12t.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Over Voltage, Under Voltage, and Over Load Protection of Power System
+                            using NodeMCU Mega WiFi R3 (ATmega 2560).</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Arduino IDE</span>
+                        <span class="tag">EasyEDA (for schematic drawing)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/power_system_protection.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Complete architecture of physical electrical system on veroboard using
+                            the pole zero method.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Simulink (MATLAB)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/pid_controller.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Operational amplifier-based analog tachometer to estimate RPM of rotary
+                            object.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">EasyEDA (for schematic drawing)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/tachometer.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">ESP32 Home Automation with an integrated Arduino Nano-based
+                            oscilloscope for power-grid signal quality analysis.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Arduino IDE</span>
+                        <span class="tag">EasyEDA (for schematic drawing)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/iot_oscilloscope.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Design and analysis of a digital filter and it's application to remove
+                            noise from an ECG signal.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">MATLAB</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/ecg_signal.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Advanced Scientific Calculator using MATLAB (GUI) to calculate complex
+                            calculation of Engineering problems.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">MATLAB</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/matlab_cal.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Signal Transmit and Receive using Frequency Modulator and PLL
+                            (Phase-Locked Loop) Demodulator using MATLAB (GUI).</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">MATLAB</span>
+                        <span class="tag">Octave</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/fm_modulation.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Design and Implementation of High Power Buck-Boost Converter Circuit
+                            with TL494 IC.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">N/A</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/buck_boost_converter.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Electrical Service Design of a floor using AutoCAD considering project
+                            requirements.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">AutoCAD</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/electrical_service_design.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="group" data-category="self-learning">
+            <div class="group-head">
+                <h2>Self-learning projects</h2>
+                <span class="group-count">4</span>
+            </div>
+            <div class="proj-grid">
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">RTL Design, functional verification of Serial to parallel and Parallel
+                            to serial data communication system using verilog.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Xilinx Vivado</span>
+                        <span class="tag">ModelSim</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/serdes.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">28T CMOS Full-Adder using only Metal-1, preserving higher metal layers
+                            for hierarchical integration.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Cadence Virtuoso</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/28_fadded.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Design of simple user interface using NodeMCU Mega WIFI R3(ATmega
+                            2560).</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Arduino IDE</span>
+                        <span class="tag">EasyEDA (for schematic drawing)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/simple_ui.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+                <article class="proj-card">
+                    <div class="proj-head">
+                        <h3 class="proj-title">Digital Weight Machine with Metal Detection technology.</h3>
+                    </div>
+                    <div class="tag-row">
+                        <span class="tag">Arduino IDE</span>
+                        <span class="tag">EasyEDA (for schematic drawing)</span>
+                    </div>
+                    <a class="proj-link" href="../pages/projects/digital_weight_machine.html">Project details <i
+                            class='bx bx-right-top-arrow-circle'></i></a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contact" style="line-height: 1.25">
+            <h2>LET'S CONNECT</h2>
+            <p>Please feel free to contact me if you wish to discuss any ideas or explore professional
+                collaboration. I am always open to collaborating with others in my areas of interest.</p>
+
+            <div class="connect-list">
+                <a href="mailto:mamunar.edu@gmail.com" class="connect-item">
+                    <span class="connect-icon"><i class='bx bx-envelope'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">Email</span>
+                        <span class="connect-value">mamunar.edu@gmail.com</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+                <a href="http://linkedin.com/in/mamunar-rahoman" target="_blank" class="connect-item">
+                    <span class="connect-icon"><i class='bx bxl-linkedin-square'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">LinkedIn</span>
+                        <span class="connect-value">Mamunar Rahoman</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+                <a href="https://github.com/mamunarrahoman" target="_blank" class="connect-item">
+                    <span class="connect-icon"><i class='bx bxl-github'></i></span>
+                    <span class="connect-text">
+                        <span class="connect-label">GitHub</span>
+                        <span class="connect-value">Mamunar Rahoman</span>
+                    </span>
+                    <i class='bx bx-right-top-arrow-circle connect-go'></i>
+                </a>
+            </div>
+        </section>
+
+
+    </div>
+    <footer>
+    </footer>
+
+    <script>
+        // Category filter
+        const chips = document.querySelectorAll('.chip');
+        const groups = document.querySelectorAll('.group');
+
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                const filter = chip.getAttribute('data-filter');
+
+                groups.forEach(group => {
+                    const match = filter === 'all' || group.getAttribute('data-category') === filter;
+                    group.style.display = match ? '' : 'none';
+                });
+            });
+        });
+    </script>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const drawerClose = document.getElementById('drawer-close');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        // Toggle Drawer Visibility
+        navToggle.addEventListener('click', (e) => {
+            navMenu.classList.toggle('show-menu');
+
+            const icon = navToggle.querySelector('i');
+            if (navMenu.classList.contains('show-menu')) {
+                icon.className = 'bx bx-x';
+            } else {
+                icon.className = 'bx bx-menu';
+            }
+            e.stopPropagation();
+        });
+
+        // Close Drawer when cross button inside circle layout is clicked
+        drawerClose.addEventListener('click', () => {
+            navMenu.classList.remove('show-menu');
+            navToggle.querySelector('i').className = 'bx bx-menu';
+        });
+
+        // Close Drawer when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            });
+        });
+
+        // Close Drawer if clicked anywhere completely outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+                navMenu.classList.remove('show-menu');
+                navToggle.querySelector('i').className = 'bx bx-menu';
+            }
+        });
+    </script>
+
+</body>
+
+</html>
