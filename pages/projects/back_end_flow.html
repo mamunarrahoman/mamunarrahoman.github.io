@@ -9,51 +9,242 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/project.css">
     <style>
-        .container > section { margin: 0 0 14px; }
-        .note p:last-child, .note ul:last-child { margin-bottom: 0; }
-        .note ul { margin: 0; padding-left: 22px; }
-        .viewer-box h2 { margin-bottom: 8px; }
-        .flowmap { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; counter-reset: s; }
-        .flowmap li { counter-increment: s; margin: 0; }
-        .flowmap a { display: block; border: 1px solid var(--border-color); border-radius: 16px; padding: 4px 12px; font-size: .85rem; }
-        .flowmap a::before { content: counter(s) ". "; }
-        .note h2 { font-size: 1.2rem; margin-top: 10px; scroll-margin-top: 72px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
-        details.code { margin: 0 0 14px; }
-        details.code summary { cursor: pointer; color: var(--accent-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px 12px; }
-        details.code section { margin: 8px 0 0; }
-        .top { margin: 14px 0; padding: 28px 24px; border: 1px solid var(--border-color); border-radius: 16px;
-               background: radial-gradient(ellipse at 90% 0%, rgba(139,147,255,.28), transparent 65%), var(--card-bg); }
-        .top h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); margin: 4px 0 8px; }
-        .top p { text-align: left; }
-        .top .kicker { color: var(--accent-color); font-weight: 600; margin: 0; }
-        .top ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0 0; }
-        .top li { border: 1px solid var(--border-color); border-radius: 16px; padding: 2px 12px; font-size: .85rem; }
-        .flowmap a { background: var(--card-bg); transition: background-color .2s, color .2s; }
-        .flowmap a:hover { background: var(--accent-color); border-color: var(--accent-color); color: #050608; }
-        .container { counter-reset: stage; }
-        .note h2 { counter-increment: stage; display: flex; align-items: center; gap: 10px; border: 0; margin-top: 22px; }
-        .note h2::before { content: counter(stage); flex: 0 0 30px; height: 30px; display: grid; place-items: center;
-               border-radius: 50%; background: var(--accent-color); color: #050608; font-size: .9rem; }
-        .note p { line-height: 1.7; text-align: left; }
-        .shot .banner-image-container { border-radius: 12px; padding: 6px; background: var(--card-bg); }
-        .shot img { border-radius: 8px; }
-        details.code summary { background: var(--card-bg); }
-        details.code summary:hover, details.code[open] summary { border-color: var(--accent-color); }
-        .note .btn-light { background: transparent; color: #f2f4f8; border: 1px solid #3a4152; padding: 8px 16px; font-size: .9rem; margin-left: 8px; vertical-align: middle; }
-        .note .btn-light:hover { background: var(--accent-color); border-color: var(--accent-color); color: #050608; }
+        .container>section {
+            margin: 0 0 14px;
+        }
+
+        .note p:last-child,
+        .note ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .note ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .viewer-box h2 {
+            margin-bottom: 8px;
+        }
+
+        .flowmap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 18px;
+            padding: 0;
+            list-style: none;
+            counter-reset: s;
+        }
+
+        .flowmap li {
+            counter-increment: s;
+            margin: 0;
+        }
+
+        .flowmap a {
+            display: block;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4px 12px;
+            font-size: .85rem;
+        }
+
+        .flowmap a::before {
+            content: counter(s) ". ";
+        }
+
+        .note h2 {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            scroll-margin-top: 72px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        details.code {
+            margin: 0 0 14px;
+        }
+
+        details.code summary {
+            cursor: pointer;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        details.code section {
+            margin: 8px 0 0;
+        }
+
+        .top {
+            margin: 14px 0;
+            padding: 28px 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: radial-gradient(ellipse at 90% 0%, rgba(139, 147, 255, .28), transparent 65%), var(--card-bg);
+        }
+
+        .top h1 {
+            font-size: clamp(1.7rem, 4.5vw, 2.6rem);
+            margin: 4px 0 8px;
+        }
+
+        .top p {
+            text-align: left;
+        }
+
+        .top .kicker {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .top ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            margin: 12px 0 0;
+        }
+
+        .top li {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2px 12px;
+            font-size: .85rem;
+        }
+
+        .flowmap a {
+            background: var(--card-bg);
+            transition: background-color .2s, color .2s;
+        }
+
+        .flowmap a:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #050608;
+        }
+
+        .container {
+            counter-reset: stage;
+        }
+
+        .note h2 {
+            counter-increment: stage;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            margin-top: 22px;
+        }
+
+        .note h2::before {
+            content: counter(stage);
+            flex: 0 0 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: #050608;
+            font-size: .9rem;
+        }
+
+        .note p {
+            line-height: 1.7;
+            text-align: left;
+        }
+
+        .shot .banner-image-container {
+            border-radius: 12px;
+            padding: 6px;
+            background: var(--card-bg);
+        }
+
+        .shot img {
+            border-radius: 8px;
+        }
+
+        details.code summary {
+            background: var(--card-bg);
+        }
+
+        details.code summary:hover,
+        details.code[open] summary {
+            border-color: var(--accent-color);
+        }
+
+        .note .btn-light {
+            background: transparent;
+            color: #f2f4f8;
+            border: 1px solid #3a4152;
+            padding: 8px 16px;
+            font-size: .9rem;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .note .btn-light:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #050608;
+        }
+
         /* moderately tighter spacing */
-        .container > section, details.code { margin: 0 0 10px; }
-        .top { margin: 10px 0; padding: 18px 20px; }
-        .top ul { margin-top: 8px; }
-        .flowmap { margin-bottom: 10px; }
-        .note h2 { margin: 14px 0 6px; }
-        .note p { line-height: 1.55; margin-bottom: 6px; }
-        .note li { margin-bottom: 2px; }
-        .container > section.note, .container > section.shot { padding-top: 0; padding-bottom: 0; }
-        .shot .banner-image-container { margin: 0; }
-        details.code summary { padding: 7px 12px; }
+        .container>section,
+        details.code {
+            margin: 0 0 10px;
+        }
+
+        .top {
+            margin: 10px 0;
+            padding: 18px 20px;
+        }
+
+        .top ul {
+            margin-top: 8px;
+        }
+
+        .flowmap {
+            margin-bottom: 10px;
+        }
+
+        .note h2 {
+            margin: 14px 0 6px;
+        }
+
+        .note p {
+            line-height: 1.55;
+            margin-bottom: 6px;
+        }
+
+        .note li {
+            margin-bottom: 2px;
+        }
+
+        .container>section.note,
+        .container>section.shot {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .shot .banner-image-container {
+            margin: 0;
+        }
+
+        details.code summary {
+            padding: 7px 12px;
+        }
+
         /* justified body text; !important beats the left-align rule in style.css */
-        .note p, .note li, .top p { text-align: justify !important; hyphens: auto; }
+        .note p,
+        .note li,
+        .top p {
+            text-align: justify !important;
+            hyphens: auto;
+        }
     </style>
 </head>
 
@@ -90,7 +281,11 @@
             <p class="kicker">Project · Physical design</p>
             <h1>Complete RTL-to-GDS Flow Implementation and Verification of a 4-bit ALU Design.</h1>
             <p>Complete implementation and verification, from Verilog to GDSII.</p>
-            <ul><li>ModelSim</li><li>Cadence Genus</li><li>Cadence Innovus</li></ul>
+            <ul>
+                <li>ModelSim</li>
+                <li>Cadence Genus</li>
+                <li>Cadence Innovus</li>
+            </ul>
         </header>
 
         <section class="note">
@@ -110,8 +305,20 @@
             </p>
         </section>
 
-        <ol class="flowmap"><li><a href="#step1">RTL Generation</a></li><li><a href="#step2">Functional Verification/Design Verification</a></li><li><a href="#step3">RTL Synthesis</a></li><li><a href="#step4">Design Import</a></li><li><a href="#step5">MMMC</a></li><li><a href="#step6">Design Initialization and Floor-planning</a></li><li><a href="#step7">Power-planning</a></li><li><a href="#step8">Standard Cell Placement and Pre-CTS Optimization</a></li><li><a href="#step9">Clock Tree Synthesis and Clock Concurrent Optimization</a></li><li><a href="#step10">Detail Routing and Post-Route Optimization</a></li><li><a href="#step11">Chip Finishing, Metal Filling, and GDSII Stream Out</a></li></ol>
-<section class="note">
+        <ol class="flowmap">
+            <li><a href="#step1">RTL Generation</a></li>
+            <li><a href="#step2">Functional Verification/Design Verification</a></li>
+            <li><a href="#step3">RTL Synthesis</a></li>
+            <li><a href="#step4">Design Import</a></li>
+            <li><a href="#step5">MMMC</a></li>
+            <li><a href="#step6">Design Initialization and Floor-planning</a></li>
+            <li><a href="#step7">Power-planning</a></li>
+            <li><a href="#step8">Standard Cell Placement and Pre-CTS Optimization</a></li>
+            <li><a href="#step9">Clock Tree Synthesis and Clock Concurrent Optimization</a></li>
+            <li><a href="#step10">Detail Routing and Post-Route Optimization</a></li>
+            <li><a href="#step11">Chip Finishing, Metal Filling, and GDSII Stream Out</a></li>
+        </ol>
+        <section class="note">
             <p><strong>MOTIVE: </strong>
                 During my period of professional skill development and graduate study preparation, I remained actively
                 engaged in study-related
@@ -126,7 +333,7 @@
                 violate any ethical principles or academic policies.
             </p>
             <h2 id="step1">RTL Generation</h2>
-<p>
+            <p>
                 Since my primary focus was on the PnR flow, I intentionally chose a simple RTL design to minimize
                 computational complexity and to facilitate a clearer understanding of the overall flow.
 
@@ -147,20 +354,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: ALU Verilog Code</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/input_files/alu_4bit.v">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: ALU Verilog Code</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/input_files/alu_4bit.v">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step2">Functional Verification/Design Verification</h2>
-<p>
+            <p>
                 After developing the Verilog description of the system, the design must pass through the functional
                 verification stage to ensure correct operation. This verification is carried out using a Verilog
                 testbench,
@@ -170,23 +378,24 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: ALU Verilog Testbench Code</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/input_files/alu_4bit_tb.v">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
-
         <section class="shot">
             <div class="banner-image-container">
                 <img src="https://drive.google.com/thumbnail?id=1tcdQhb1Z7dWC-p-zeO94ilvZTgvv4eDI&sz=w2000"
                     alt="Screenshot from the RTL-to-GDS flow" loading="lazy">
             </div>
         </section>
+
+        <details class="code">
+            <summary>View code: ALU Verilog Testbench Code</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/input_files/alu_4bit_tb.v">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <p>
@@ -198,16 +407,17 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: Makefile</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/Makefile">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Makefile</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/Makefile">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <p>
@@ -223,7 +433,7 @@
                 involved in the complete PnR flow, as automated through the Makefile.
             </p>
             <h2 id="step3">RTL Synthesis</h2>
-<p>
+            <p>
                 To transform a coded design into a physical device, we need to perform synthesis. Through this process,
                 the Register Transfer Level (RTL) description is converted into a technology specific (As example: 2nm,
                 3nm, 4nm, 5nm etc. PDK specific synthesis) gate-level representation. Major goals of synthesis are: (i)
@@ -232,16 +442,17 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: RTL Synthesis</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/synthesis_script.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: RTL Synthesis</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/synthesis_script.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
         <section class="note">
             <p>Here, I used Cadence Genus for synthesis. I had already defined the design constraints in the
                 synthesis.tcl file, and finally obtained an exported alu_4bit.sdc file as an elaborated version of the
@@ -250,26 +461,27 @@
                 constraints.
             </p>
             <h3>Constraints &amp; Parameters</h3>
-                <ul>
-                    <li>Input and Output delay.</li>
-                    <li>Clock Uncertainty (Jitter) and Derate Value.</li>
-                    <li>Clock and Data transition.</li>
-                    <li>DRC (Design Rule Constraints — Max Fanout, Max Transition, Min
-                        Capacitance).</li>
-                    <li>Clock Period, etc.</li>
-                </ul>
+            <ul>
+                <li>Input and Output delay.</li>
+                <li>Clock Uncertainty (Jitter) and Derate Value.</li>
+                <li>Clock and Data transition.</li>
+                <li>DRC (Design Rule Constraints — Max Fanout, Max Transition, Min
+                    Capacitance).</li>
+                <li>Clock Period, etc.</li>
+            </ul>
         </section>
 
-        <details class="code"><summary>View code: Exported SDC after Synthesis</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/syn_export/alu_4bit.sdc">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Exported SDC after Synthesis</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/syn_export/alu_4bit.sdc">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="shot">
             <div class="banner-image-container">
@@ -284,20 +496,9 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: Design Variable Configuration</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/config.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
-
         <section class="note">
             <h2 id="step4">Design Import</h2>
-<p>
+            <p>
                 Following synthesis, the backend implementation flow, consisting of Placement and Routing (PnR), is
                 initiated. The design is first imported into the tool by defining a set of essential variables that are
                 utilized throughout the flow. These variables include the top module name, power and ground nets,
@@ -307,20 +508,21 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: Multi Mode Multi Corner Configuration</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/mmmc.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Design Variable Configuration</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/config.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step5">MMMC</h2>
-<p>
+            <p>
                 In the modern VLSI physical design flow, Multi-Mode Multi-Corner (MMMC) analysis is a critical
                 methodology used to ensure a chip's reliability across diverse operational and environmental conditions.
                 It bridges two distinct variables: Modes, which define functional states (such as sleep, test, or normal
@@ -336,20 +538,22 @@
             </p>
         </section>
 
-        <details class="code"><summary>View code: Design Initialization</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/init_design.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Multi Mode Multi Corner Configuration</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/mmmc.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
+
 
         <section class="note">
             <h2 id="step6">Design Initialization and Floor-planning</h2>
-<p>
+            <p>
                 The physical design implementation begins with the design
                 initialization phase, where the environment is configured by sourcing global variables from a central
                 configuration script (config.tcl). The core design database is then instantiated via the init_design
@@ -377,20 +581,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: Power Planning</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/power.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Design Initialization and Floor-planning</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/init_design.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step7">Power-planning</h2>
-<p>
+            <p>
                 The power planning phase begins by restoring the previously initialized design database
                 (init_design.inn.dat) and defining the structural parameters for the Power Delivery Network (PDN). A
                 robust power mesh configuration is programmatically synthesized using a TCL loop that targets orthogonal
@@ -415,20 +620,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: Placement</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/place_design.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Power Planning</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/power.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step8">Standard Cell Placement and Pre-CTS Optimization</h2>
-<p>
+            <p>
                 The placement phase is initiated by restoring the
                 power-planned design database (power_design.inn.dat) to prepare the netlist for physical cell
                 instantiation. To ensure optimal routability and timing closure, the placement engine is configured with
@@ -452,19 +658,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: CTS</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/ccopt_design.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Placement</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/place_design.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
+
         <section class="note">
             <h2 id="step9">Clock Tree Synthesis and Clock Concurrent Optimization</h2>
-<p>
+            <p>
                 The Clock Tree Synthesis (CTS) phase is initiated by restoring the placement-closed design database
                 (place_design.inn.dat) to establish the physical layout of the 4-bit ALU's synchronous elements. To
                 achieve a highly optimized and balanced clock distribution network, the synthesis engine is configured
@@ -488,20 +696,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: Routing</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/route_design.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: CTS</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/ccopt_design.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step10">Detail Routing and Post-Route Optimization</h2>
-<p>
+            <p>
                 The physical design implementation transitions to the routing phase by restoring the
                 clock-tree-synthesized database (ccopt_design.inn.dat). To achieve robust signal integrity and timing
                 closure, the NanoRoute engine is configured to run concurrently as timing-driven and Signal Integrity
@@ -525,20 +734,21 @@
             </div>
         </section>
 
-        <details class="code"><summary>View code: FILL</summary>
-<section class="code-block">
-            <div class="viewer-box"
-                data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/fill.tcl">
-                <div class="viewer-meta"></div>
-                <div class="viewer-editor">Loading...</div>
-                <div class="viewer-status"></div>
-            </div>
-        </section>
-</details>
+        <details class="code">
+            <summary>View code: Routing</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/route_design.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <h2 id="step11">Chip Finishing, Metal Filling, and GDSII Stream Out</h2>
-<p>
+            <p>
                 The final phase of the physical design flow focuses on layout completion and manufacturing preparation,
                 beginning with the recovery of the fully routed database (route_design.inn.dat). To establish structural
                 continuity across the standard cell rows, physical-only filler cells and decoupling capacitors—ranging
@@ -561,6 +771,18 @@
                     alt="Screenshot from the RTL-to-GDS flow" loading="lazy">
             </div>
         </section>
+
+        <details class="code">
+            <summary>View code: FILL</summary>
+            <section class="code-block">
+                <div class="viewer-box"
+                    data-src="https://raw.githubusercontent.com/mamunarrahoman/back_end_flow/main/scripts/fill.tcl">
+                    <div class="viewer-meta"></div>
+                    <div class="viewer-editor">Loading...</div>
+                    <div class="viewer-status"></div>
+                </div>
+            </section>
+        </details>
 
         <section class="note">
             <div class="grid-3">
@@ -640,7 +862,7 @@
             </div>
         </section>
 
-        
+
     </div>
 
     <footer>
